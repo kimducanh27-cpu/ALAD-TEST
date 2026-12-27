@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App identity & brand -->
+    <string name="app_name">ALAD</string>
+    <string name="app_name_full">ALAD (Dịch âm thanh trực tiếp)</string>
+    <string name="brand_name">ALAD</string>
+    <string name="brand_subtitle">Dịch âm thanh trực tiếp AI</string>
+    <string name="cd_logo">Biểu tượng ALAD</string>
+    <string name="badge_live">LIVE</string>
+    <string name="badge_idle">CHỜ</string>
+
+    <!-- System status & B2 error categories -->
+    <string name="system_status">Trạng thái hệ thống</string>
+    <string name="status_connected">Đang dịch trực tiếp</string>
+    <string name="status_connecting">Đang kết nối…</string>
+    <string name="status_reconnecting">Đang kết nối lại…</string>
+    <string name="status_disconnected">Sẵn sàng / Chưa kết nối</string>
+    <string name="status_error">Phiên đã dừng</string>
+    <string name="error_429_quota">Hạn mức API (429)</string>
+    <string name="error_auth">Lỗi khóa API</string>
+    <string name="error_1007_protocol">Lỗi giao thức (1007)</string>
+    <string name="error_network">Lỗi mạng</string>
+    <string name="error_audio">Lỗi âm thanh</string>
+
+    <!-- Main screen controls & stage -->
+    <string name="cd_live_stage">Khu vực dịch trực tiếp</string>
+    <string name="target_dubbing_language">Ngôn ngữ đích</string>
+    <string name="select_language">Chọn ngôn ngữ</string>
+    <string name="language_tile_label">Ngôn ngữ</string>
+    <string name="dialect_tile_label">Phương ngữ</string>
+    <string name="target_tile_label">Đích</string>
+    <string name="mixer_tile_label">Âm lượng</string>
+    <string name="target_dialect">Giọng vùng miền / Phương ngữ</string>
+    <string name="select_dialect">Chọn phương ngữ (Tùy chọn)</string>
+    <string name="standard_dialect">Chuẩn / Mặc định</string>
+    <string name="floating_widget">Cửa sổ nổi</string>
+    <string name="enable_overlay">Bật cửa sổ nổi để điều khiển ngoài ứng dụng</string>
+    <string name="grant_permission_widget">Cấp quyền hiển thị cửa sổ nổi</string>
+    <string name="btn_start">Bắt đầu dịch</string>
+    <string name="btn_stop">Dừng dịch</string>
+    <string name="live_subtitles">Phụ đề trực tiếp</string>
+    <string name="subtitles_waiting">Đang chờ giọng nói…</string>
+    <string name="audio_mixer">Bộ trộn âm thanh</string>
+    <string name="dubbed_voice_volume">Âm lượng giọng AI</string>
+    <string name="original_media_volume">Âm lượng âm gốc</string>
+    <string name="mixer_ai_voice">Giọng AI</string>
+    <string name="mixer_original">Âm gốc</string>
+    <string name="muted_label">TẮT</string>
+    <string name="cd_mute_dubbing">Tắt tiếng giọng AI</string>
+    <string name="cd_unmute_dubbing">Bật tiếng giọng AI</string>
+    <string name="cd_mute_original">Tắt tiếng âm gốc</string>
+    <string name="cd_unmute_original">Bật tiếng âm gốc</string>
+    <string name="percent_format">%1$d%%</string>
+
+    <!-- Today Summary Sheet (A1) -->
+    <string name="today_summary_title">Tổng kết hôm nay</string>
+    <string name="cd_open_today_summary">Mở Tổng kết hôm nay</string>
+    <string name="today_duration_label">Thời gian dịch</string>
+    <string name="today_sessions_label">Phiên hôm nay</string>
+    <string name="today_usage_title">Token &amp; Chi phí tham khảo</string>
+    <string name="today_tokens_label">Token API</string>
+    <string name="today_cost_label">Chi phí tham khảo</string>
+    <string name="awaiting_api_usage">Chưa có dữ liệu token từ API</string>
+    <string name="free_tier_cost">$0 (Gói miễn phí)</string>
+    <string name="free_tier_verify_note">Đang chọn Gói miễn phí — kiểm tra thanh toán trên AI Studio</string>
+    <string name="tokens_format">%1$d vào / %2$d ra (API)</string>
+    <string name="ref_pricing_date">Tham khảo %1$s</string>
+    <string name="quota_429_badge">Đã chạm giới hạn API (429)</string>
+    <string name="rate_limits_link">Giới hạn API (AI Studio)</string>
+    <string name="billing_link">Thanh toán (Google Cloud)</string>
+    <string name="vertex_express_hint">Đang dùng khóa Vertex AI Express? Kiểm tra hạn mức/thanh toán trên Google Cloud Console.</string>
+    <string name="midnight_reset_note">Đặt lại lúc 00:00 giờ địa phương</string>
+
+    <!-- Settings sections & controls -->
+    <string name="settings">Cài đặt</string>
+    <string name="cd_back">Quay lại</string>
+    <string name="section_appearance">Giao diện</string>
+    <string name="section_connection">Kết nối</string>
+    <string name="section_voice">Giọng đọc</string>
+    <string name="section_display">Hiển thị</string>
+    <string name="section_output">Đầu ra</string>
+    <string name="section_support">Hỗ trợ</string>
+    <string name="theme_title">Giao diện tối</string>
+    <string name="theme_desc_dark">Đang dùng chế độ tối</string>
+    <string name="theme_desc_light">Đang dùng chế độ sáng</string>
+    <string name="cd_switch_light">Chuyển sang giao diện sáng</string>
+    <string name="cd_switch_dark">Chuyển sang giao diện tối</string>
+    <string name="app_language_title">Ngôn ngữ ứng dụng</string>
+    <string name="app_language_desc">Chọn ngôn ngữ giao diện</string>
+    <string name="locale_option_en">English</string>
+    <string name="locale_option_vi">Tiếng Việt</string>
+    <string name="gemini_api_key">Khóa Gemini API</string>
+    <string name="api_key_subtitle">Google AI Studio Live API</string>
+    <string name="api_key_placeholder">AIzaSy…</string>
+    <string name="hide">Ẩn</string>
+    <string name="show">Hiện</string>
+    <string name="get_api_key">Lấy khóa Gemini API</string>
+    <string name="api_key_guide">Bạn cần khóa Gemini API từ Google AI Studio để dùng ứng dụng này.</string>
+    <string name="model_title">Mô hình Gemini Live</string>
+    <string name="model_subtitle">Chọn mô hình dịch âm thanh trực tiếp</string>
+    <string name="model_default_tag">Mặc định</string>
+    <string name="model_legacy_tag">Bản cũ</string>
+    <string name="model_default_desc">Khởi động nhanh hơn, khuyên dùng chính</string>
+    <string name="model_legacy_desc">Mô hình dịch trực tiếp tương thích bản cũ</string>
+    <string name="model_pending_badge">Áp dụng từ phiên tiếp theo</string>
+    <string name="account_tier_title">Gói tài khoản API</string>
+    <string name="account_tier_subtitle">Điều khiển hiển thị chi phí tham khảo</string>
+    <string name="tier_free_label">Miễn phí</string>
+    <string name="tier_free_desc">Hiện $0 &amp; liên kết AI Studio</string>
+    <string name="tier_paid_label">Trả phí</string>
+    <string name="tier_paid_desc">Tính USD tham khảo từ token API</string>
+    <string name="voice_persona">Giọng đọc AI</string>
+    <string name="voice_persona_desc">Chọn giọng người dẫn AI cho âm thanh dịch trực tiếp</string>
+    <string name="voice_name_puck">Puck</string>
+    <string name="voice_name_charon">Charon</string>
+    <string name="voice_name_aoede">Aoede</string>
+    <string name="voice_name_fenrir">Fenrir</string>
+    <string name="voice_name_kore">Kore</string>
+    <string name="voice_desc_puck">Năng động &amp; Thân thiện</string>
+    <string name="voice_desc_charon">Trầm ấm &amp; Vang</string>
+    <string name="voice_desc_aoede">Êm dịu &amp; Ấm áp</string>
+    <string name="voice_desc_fenrir">Sắc nét &amp; Dứt khoát</string>
+    <string name="voice_desc_kore">Nhẹ nhàng &amp; Điềm tĩnh</string>
+    <string name="voice_badge_puck">NĂNG ĐỘNG</string>
+    <string name="voice_badge_charon">TRẦM ẤM</string>
+    <string name="voice_badge_aoede">ÊM DỊU</string>
+    <string name="voice_badge_fenrir">DỨT KHOÁT</string>
+    <string name="voice_badge_kore">NHẸ NHÀNG</string>
+    <string name="dual_subtitles">Phụ đề song ngữ</string>
+    <string name="dual_subtitles_desc">Hiển thị lời nói gốc phía trên phụ đề đã dịch</string>
+    <string name="dubbing_mode">Chế độ dịch</string>
+    <string name="dubbing_mode_subtitle">Chọn giọng nói, phụ đề hoặc cả hai</string>
+    <string name="mode_hybrid">Giọng + Phụ đề</string>
+    <string name="mode_audio_only">Chỉ âm thanh</string>
+    <string name="mode_subtitle_only">Chỉ phụ đề</string>
+    <string name="mode_short_hybrid">Giọng + Phụ đề</string>
+    <string name="mode_short_audio_only">Chỉ âm thanh</string>
+    <string name="mode_short_subtitle_only">Chỉ phụ đề</string>
+    <string name="support_title">Góp ý &amp; Chẩn đoán</string>
+    <string name="support_subtitle">Mở ứng dụng email kèm nhật ký đã ẩn bí mật</string>
+    <string name="feedback_btn">Gửi góp ý</string>
+    <string name="report_bug_btn">Báo lỗi</string>
+    <string name="changes_apply_immediately">Thay đổi áp dụng ngay</string>
+
+    <!-- Bottom sheets & pickers -->
+    <string name="close">Đóng</string>
+    <string name="search_placeholder">Tìm kiếm</string>
+    <string name="no_matching_results">Không tìm thấy kết quả</string>
+
+    <!-- Overlay -->
+    <string name="overlay_subtitles_header">PHỤ ĐỀ ALAD</string>
+    <string name="cd_overlay_controller">Bộ điều khiển nổi</string>
+    <string name="cd_toggle_mute">Bật/tắt tiếng</string>
+    <string name="cd_toggle_subtitles">Bật/tắt phụ đề</string>
+    <string name="cd_close_widget">Đóng cửa sổ nổi</string>
+    <string name="cd_hide_subtitles">Ẩn phụ đề</string>
+
+    <!-- Android-only 1A, H3/H4 fallback, Notification & Permissions -->
+    <string name="no_email_app_found">Không tìm thấy ứng dụng Email</string>
+    <string name="action_copy">Sao chép</string>
+    <string name="copied_to_clipboard">Đã sao chép vào bộ nhớ tạm</string>
+    <string name="open_settings">Mở Cài đặt</string>
+    <string name="api_key_missing_prompt">Vui lòng cấu hình khóa Gemini API hợp lệ</string>
+    <string name="permission_audio_required">Cần quyền ghi âm để dịch trực tiếp</string>
+    <string name="permission_notifications_required">Cần quyền thông báo để chạy dịch trực tiếp</string>
+    <string name="permission_capture_denied">Đã từ chối quyền thu âm thanh màn hình</string>
+    <string name="state_on">Đang bật</string>
+    <string name="state_off">Đang tắt</string>
+    <string name="action_dismiss_error">Đóng thông báo lỗi</string>
+    <string name="notification_channel_name">Dịch vụ dịch trực tiếp</string>
+    <string name="notification_channel_desc">Thu và truyền âm thanh để dịch trực tiếp</string>
+    <string name="notification_title">ALAD Dịch trực tiếp</string>
+    <string name="notification_text_connecting">Đang kết nối…</string>
+    <string name="notification_text_reconnecting">Đang kết nối lại…</string>
+    <string name="notification_text_ready">Đang kết nối và dịch…</string>
+    <string name="notification_action_disconnect">Ngắt kết nối</string>
+
+    <!-- S2S G2 Background Audio & Clarity UI strings -->
+    <string name="section_bg_audio">Âm thanh nền &amp; Lọc giọng</string>
+    <string name="bg_audio_title">Âm thanh nền</string>
+    <string name="bg_audio_subtitle">Giữ nhạc nền gốc không cần root</string>
+    <string name="bg_duck_dynamic_label">Tự giảm khi nói</string>
+    <string name="bg_duck_dynamic_desc">Chỉ hạ nền lúc AI phát tiếng</string>
+    <string name="bg_duck_static_label">Trộn cố định</string>
+    <string name="bg_duck_static_desc">Giữ mức giảm nền ổn định suốt phiên</string>
+    <string name="voice_clarity_eq_title">Làm rõ giọng AI (EQ)</string>
+    <string name="voice_clarity_eq_desc">Giảm tiếng ù trầm, giúp giọng AI rõ hơn</string>
+    <string name="voice_clarity_eq_short_desc">Tăng độ rõ giọng AI trực tiếp</string>
+    <string name="input_bgm_filter_title">Lọc nhạc nền đầu vào (GTCRN)</string>
+    <string name="input_bgm_filter_desc">Tách nhạc nền trước khi gửi giọng nói lên AI</string>
+    <string name="input_bgm_filter_short_desc">Lọc nhạc nền trước khi gửi AI</string>
+    <string name="ai_ducking_badge">DUCK</string>
+    <string name="capture_silence_warning">Không thu được âm thanh trong 6s — ứng dụng nguồn có thể chặn ghi âm (DRM).</string>
+    <string name="capture_floor_hint">Giữ &gt;= 1% khi đang thu âm hệ thống</string>
+
+    <!-- Theme Cards, Accent Palettes & Icon Style -->
+    <string name="theme_mode_dark">Tối</string>
+    <string name="theme_mode_light">Sáng</string>
+    <string name="theme_mode_system">Hệ thống</string>
+    <string name="theme_desc_system">Tự động theo giao diện thiết bị</string>
+    <string name="accent_palette_title">Màu nhấn</string>
+    <string name="accent_palette_desc">Áp dụng cho nút chính và điểm nhấn giao diện</string>
+    <string name="accent_quiet_ink">Mực trầm</string>
+    <string name="accent_teal">Xanh ngọc</string>
+    <string name="accent_cobalt">Xanh lam</string>
+    <string name="accent_amber">Hổ phách</string>
+    <string name="accent_plum">Tím mận</string>
+    <string name="accent_dynamic">Màu động</string>
+    <string name="icon_style_title">Kiểu biểu tượng</string>
+    <string name="icon_style_desc">Kiểu khung biểu tượng cho tiêu đề và nút nhanh</string>
+    <string name="icon_style_tonal">Nền dịu</string>
+    <string name="icon_style_outlined">Viền mảnh</string>
+    <string name="icon_style_minimal">Tối giản</string>
+
+    <!-- Floating Pet Overlay -->
+    <string name="cd_floating_pet">Linh vật nổi ALAD</string>
+    <string name="cd_pet_open_menu">Mở hoặc đóng thanh điều khiển nhanh</string>
+    <string name="cd_pet_switch_side">Chuyển linh vật sang cạnh đối diện</string>
+    <string name="cd_pet_dismiss_target">Kéo vào đây để đóng linh vật nổi</string>
+
+    <!-- Magic Capsule / Live Updates -->
+    <string name="live_capsule_title">Viên thuốc trực tiếp</string>
+    <string name="live_capsule_desc">Hiện trạng thái lồng tiếng và nút tắt tiếng nhanh trên thanh trạng thái</string>
+    <string name="live_capsule_permission_action">Cấp quyền Live Updates</string>
+</resources>

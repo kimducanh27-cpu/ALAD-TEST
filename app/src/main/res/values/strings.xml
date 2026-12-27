@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App identity & brand -->
+    <string name="app_name">ALAD</string>
+    <string name="app_name_full">ALAD (Live Audio Dubbing Mobile)</string>
+    <string name="brand_name">ALAD</string>
+    <string name="brand_subtitle">AI Live Audio Dubbing</string>
+    <string name="cd_logo">ALAD Logo</string>
+    <string name="badge_live">LIVE</string>
+    <string name="badge_idle">IDLE</string>
+
+    <!-- System status & B2 error categories -->
+    <string name="system_status">System Status</string>
+    <string name="status_connected">Live Dubbing Active</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_reconnecting">Reconnecting…</string>
+    <string name="status_disconnected">Ready / Disconnected</string>
+    <string name="status_error">Session Stopped</string>
+    <string name="error_429_quota">Quota limit (429)</string>
+    <string name="error_auth">API key error</string>
+    <string name="error_1007_protocol">Protocol error (1007)</string>
+    <string name="error_network">Network error</string>
+    <string name="error_audio">Audio error</string>
+
+    <!-- Main screen controls & stage -->
+    <string name="cd_live_stage">Live dubbing stage</string>
+    <string name="target_dubbing_language">Target Dubbing Language</string>
+    <string name="select_language">Select Language</string>
+    <string name="language_tile_label">Language</string>
+    <string name="dialect_tile_label">Dialect</string>
+    <string name="target_tile_label">Target</string>
+    <string name="mixer_tile_label">Mixer</string>
+    <string name="target_dialect">Regional Accent / Dialect</string>
+    <string name="select_dialect">Select Dialect (Optional)</string>
+    <string name="standard_dialect">Standard / Default</string>
+    <string name="floating_widget">Floating Widget</string>
+    <string name="enable_overlay">Enable overlay to control outside app</string>
+    <string name="grant_permission_widget">Grant permission to use widget</string>
+    <string name="btn_start">Start Dubbing</string>
+    <string name="btn_stop">Stop Dubbing</string>
+    <string name="live_subtitles">Live Subtitles</string>
+    <string name="subtitles_waiting">Waiting for speech input…</string>
+    <string name="audio_mixer">Dual Audio Mixer</string>
+    <string name="dubbed_voice_volume">AI Dubbed Voice</string>
+    <string name="original_media_volume">Original Media Audio</string>
+    <string name="mixer_ai_voice">AI Voice</string>
+    <string name="mixer_original">Original</string>
+    <string name="muted_label">MUTED</string>
+    <string name="cd_mute_dubbing">Mute Dubbing</string>
+    <string name="cd_unmute_dubbing">Unmute Dubbing</string>
+    <string name="cd_mute_original">Mute Original Audio</string>
+    <string name="cd_unmute_original">Unmute Original Audio</string>
+    <string name="percent_format">%1$d%%</string>
+
+    <!-- Today Summary Sheet (A1) -->
+    <string name="today_summary_title">Today\'s Summary</string>
+    <string name="cd_open_today_summary">Open Today\'s Summary</string>
+    <string name="today_duration_label">Translation Time</string>
+    <string name="today_sessions_label">Sessions (This Device)</string>
+    <string name="today_usage_title">Tokens &amp; Reference Cost</string>
+    <string name="today_tokens_label">API Tokens</string>
+    <string name="today_cost_label">Reference Cost</string>
+    <string name="awaiting_api_usage">Awaiting API usage data</string>
+    <string name="free_tier_cost">$0 (Free Tier)</string>
+    <string name="free_tier_verify_note">Free Tier selected — verify billing in AI Studio</string>
+    <string name="tokens_format">%1$d in / %2$d out (API)</string>
+    <string name="ref_pricing_date">Ref. %1$s</string>
+    <string name="quota_429_badge">Quota limit reached (429)</string>
+    <string name="rate_limits_link">Rate Limits (AI Studio)</string>
+    <string name="billing_link">Billing (Google Cloud)</string>
+    <string name="vertex_express_hint">Using Vertex AI Express key? Check quotas/billing in Google Cloud Console.</string>
+    <string name="midnight_reset_note">Resets at local midnight</string>
+
+    <!-- Settings sections & controls -->
+    <string name="settings">Settings</string>
+    <string name="cd_back">Back</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="section_connection">Connection</string>
+    <string name="section_voice">Voice</string>
+    <string name="section_display">Display</string>
+    <string name="section_output">Output</string>
+    <string name="section_support">Support</string>
+    <string name="theme_title">Dark Theme</string>
+    <string name="theme_desc_dark">Dark mode active</string>
+    <string name="theme_desc_light">Light mode active</string>
+    <string name="cd_switch_light">Switch to light theme</string>
+    <string name="cd_switch_dark">Switch to dark theme</string>
+    <string name="app_language_title">App Language</string>
+    <string name="app_language_desc">Choose interface language</string>
+    <string name="locale_option_en">English</string>
+    <string name="locale_option_vi">Tiếng Việt</string>
+    <string name="gemini_api_key">Gemini API Key</string>
+    <string name="api_key_subtitle">Google AI Studio Live API</string>
+    <string name="api_key_placeholder">AIzaSy…</string>
+    <string name="hide">Hide</string>
+    <string name="show">Show</string>
+    <string name="get_api_key">Get Gemini API Key</string>
+    <string name="api_key_guide">To use this app, you need a Gemini API Key from Google AI Studio.</string>
+    <string name="model_title">Gemini Live Model</string>
+    <string name="model_subtitle">Select audio translation model</string>
+    <string name="model_default_tag">Default</string>
+    <string name="model_legacy_tag">Legacy</string>
+    <string name="model_default_desc">Faster startup, primary live dubbing</string>
+    <string name="model_legacy_desc">Baseline compatible translation model</string>
+    <string name="model_pending_badge">Applies on next session</string>
+    <string name="account_tier_title">Account Tier</string>
+    <string name="account_tier_subtitle">Controls reference cost display</string>
+    <string name="tier_free_label">Free Tier</string>
+    <string name="tier_free_desc">Shows $0 &amp; AI Studio limits</string>
+    <string name="tier_paid_label">Paid Tier</string>
+    <string name="tier_paid_desc">Estimates USD from API tokens</string>
+    <string name="voice_persona">AI Voice Persona</string>
+    <string name="voice_persona_desc">Choose the AI narrator voice for live speech synthesis</string>
+    <string name="voice_name_puck">Puck</string>
+    <string name="voice_name_charon">Charon</string>
+    <string name="voice_name_aoede">Aoede</string>
+    <string name="voice_name_fenrir">Fenrir</string>
+    <string name="voice_name_kore">Kore</string>
+    <string name="voice_desc_puck">Energetic &amp; Friendly</string>
+    <string name="voice_desc_charon">Deep &amp; Resonant</string>
+    <string name="voice_desc_aoede">Melodic &amp; Warm</string>
+    <string name="voice_desc_fenrir">Crisp &amp; Authoritative</string>
+    <string name="voice_desc_kore">Gentle &amp; Calm</string>
+    <string name="voice_badge_puck">ENERGETIC</string>
+    <string name="voice_badge_charon">DEEP</string>
+    <string name="voice_badge_aoede">MELODIC</string>
+    <string name="voice_badge_fenrir">AUTHORITATIVE</string>
+    <string name="voice_badge_kore">CALM</string>
+    <string name="dual_subtitles">Dual Live Subtitles</string>
+    <string name="dual_subtitles_desc">Display original spoken speech above translated subtitles</string>
+    <string name="dubbing_mode">Dubbing Mode</string>
+    <string name="dubbing_mode_subtitle">Choose audio, subtitles, or both</string>
+    <string name="mode_hybrid">Voice + Subtitles</string>
+    <string name="mode_audio_only">Audio Only</string>
+    <string name="mode_subtitle_only">Subtitles Only (Silent)</string>
+    <string name="mode_short_hybrid">Voice + Subtitles</string>
+    <string name="mode_short_audio_only">Audio Only</string>
+    <string name="mode_short_subtitle_only">Subtitles Only</string>
+    <string name="support_title">Feedback &amp; Diagnostics</string>
+    <string name="support_subtitle">Opens email app with redacted log snapshot</string>
+    <string name="feedback_btn">Feedback</string>
+    <string name="report_bug_btn">Report Bug</string>
+    <string name="changes_apply_immediately">Changes apply immediately</string>
+
+    <!-- Bottom sheets & pickers -->
+    <string name="close">Close</string>
+    <string name="search_placeholder">Search</string>
+    <string name="no_matching_results">No matching results</string>
+
+    <!-- Overlay -->
+    <string name="overlay_subtitles_header">ALAD SUBTITLES</string>
+    <string name="cd_overlay_controller">Floating controller</string>
+    <string name="cd_toggle_mute">Toggle Mute</string>
+    <string name="cd_toggle_subtitles">Toggle Subtitles</string>
+    <string name="cd_close_widget">Close Widget</string>
+    <string name="cd_hide_subtitles">Hide Subtitles</string>
+
+    <!-- Android-only 1A, H3/H4 fallback, Notification & Permissions -->
+    <string name="no_email_app_found">No email app found</string>
+    <string name="action_copy">Copy</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="api_key_missing_prompt">Please configure a valid Gemini API Key</string>
+    <string name="permission_audio_required">Audio permission is required for dubbing</string>
+    <string name="permission_notifications_required">Notification permission is required for live dubbing</string>
+    <string name="permission_capture_denied">Screen capture permission denied</string>
+    <string name="state_on">On</string>
+    <string name="state_off">Off</string>
+    <string name="action_dismiss_error">Dismiss error</string>
+    <string name="notification_channel_name">Live Dubbing Service</string>
+    <string name="notification_channel_desc">Capturing and streaming audio for dubbing</string>
+    <string name="notification_title">ALAD Live Dubbing</string>
+    <string name="notification_text_connecting">Connecting…</string>
+    <string name="notification_text_reconnecting">Reconnecting…</string>
+    <string name="notification_text_ready">Connected and dubbing…</string>
+    <string name="notification_action_disconnect">Disconnect</string>
+
+    <!-- S2S G2 Background Audio & Clarity UI strings -->
+    <string name="section_bg_audio">Background Audio &amp; Clarity</string>
+    <string name="bg_audio_title">Background Audio</string>
+    <string name="bg_audio_subtitle">Keep original media audio without root</string>
+    <string name="bg_duck_dynamic_label">Dynamic Focus</string>
+    <string name="bg_duck_dynamic_desc">Ducks only while AI speaks</string>
+    <string name="bg_duck_static_label">Static Mixer</string>
+    <string name="bg_duck_static_desc">Steady ducking during session</string>
+    <string name="voice_clarity_eq_title">Voice Clarity EQ</string>
+    <string name="voice_clarity_eq_desc">Reduce low rumble for clearer AI speech</string>
+    <string name="voice_clarity_eq_short_desc">Enhance AI voice clarity live</string>
+    <string name="input_bgm_filter_title">Input BGM Filter (GTCRN)</string>
+    <string name="input_bgm_filter_desc">Filter background music before sending voice to AI</string>
+    <string name="input_bgm_filter_short_desc">Clean background music for AI input</string>
+    <string name="ai_ducking_badge">DUCK</string>
+    <string name="capture_silence_warning">No audio detected for 6s — source app may block audio capture (DRM).</string>
+    <string name="capture_floor_hint">Kept &gt;= 1% while capturing system audio</string>
+
+    <!-- Theme Cards, Accent Palettes & Icon Style -->
+    <string name="theme_mode_dark">Dark</string>
+    <string name="theme_mode_light">Light</string>
+    <string name="theme_mode_system">System</string>
+    <string name="theme_desc_system">Follows your device theme automatically</string>
+    <string name="accent_palette_title">Accent Color</string>
+    <string name="accent_palette_desc">Applied to primary buttons and highlights</string>
+    <string name="accent_quiet_ink">Quiet Ink</string>
+    <string name="accent_teal">Teal</string>
+    <string name="accent_cobalt">Cobalt</string>
+    <string name="accent_amber">Amber</string>
+    <string name="accent_plum">Plum</string>
+    <string name="accent_dynamic">Dynamic</string>
+    <string name="icon_style_title">Icon Style</string>
+    <string name="icon_style_desc">Badge style for headers and quick actions</string>
+    <string name="icon_style_tonal">Tonal</string>
+    <string name="icon_style_outlined">Outlined</string>
+    <string name="icon_style_minimal">Minimal</string>
+
+    <!-- Floating Pet Overlay -->
+    <string name="cd_floating_pet">ALAD Floating Pet</string>
+    <string name="cd_pet_open_menu">Toggle quick actions</string>
+    <string name="cd_pet_switch_side">Move pet to opposite edge</string>
+    <string name="cd_pet_dismiss_target">Drag here to close floating pet</string>
+
+    <!-- Magic Capsule / Live Updates -->
+    <string name="live_capsule_title">Live Capsule</string>
+    <string name="live_capsule_desc">Show live dubbing status and quick mute in the status bar pill</string>
+    <string name="live_capsule_permission_action">Live Updates permission</string>
+</resources>

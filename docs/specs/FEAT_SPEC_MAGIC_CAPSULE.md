@@ -1,0 +1,58 @@
+# FEAT_SPEC_MAGIC_CAPSULE — Viên thuốc trực tiếp chỗ camera (Magic Capsule / Live Updates) (ALAD-Mobile)
+
+## 1. Thông tin nguồn & Quy tắc Clean-Room
+- **Repo nguồn tham khảo**: `https://github.com/ccch1mneyyy/dsh-go`
+- **Commit SHA**: `2fd1604`
+- **Bằng chứng mã nguồn đã đọc**: `LiveActivity.kt:36-250, 450-760`, `LiveContent.kt:15-150`, `XiaomiFocus.kt:27-160`, `AndroidManifest.xml:22`.
+- **Pháp lý xác minh tại `2fd1604`**:
+  - `LICENSE:1-4`: `AGPL-3.0`.
+  - `ASSETS.md:3-14`: Toàn bộ thương hiệu DSH Go, `brand_glyph.g.dart`, `ic_launcher_*`, mascot (`Deepy`, `pink-fish`, `whale-girl`) và `docs/assets/` giữ bản quyền riêng (All Rights Reserved), không thuộc AGPL-3.0.
+- **Quy tắc Clean-Room áp dụng**: Chỉ trích xuất đặc tả hành vi đầu vào/đầu ra, hằng số cơ chế (`MIN_GAP_MS = 600L`, `PARAM_MAX_BYTES = 3072`, `ISLAND_CHARS = 6`, `CHECK_TTL_MS = 60_000L`) và hợp đồng chuỗi literal công khai của Android 16 Live Updates / HyperOS Focus (`"android.requestPromotedOngoing"`, `"android.settings.APP_NOTIFICATION_PROMOTION_SETTINGS"`, `"miui.focus.param"`, `"miui.focus.pics"`, `"miui.focus.actions"`). Viết mới 100% bằng Kotlin cho `ALAD-Mobile`; tự vẽ icon vector đơn sắc mới; tuyệt đối không sao chép mã hay tài sản đồ họa từ `dsh-go`.
+
+## 2. Phạm vi triển khai (In-scope vs Out-of-scope)
+- **In-scope (Lượt 3 — Routing: Loại B, Android Notification / Foreground Service nhẹ + DataStore -> Bước 2 -> 4A -> 4B -> 5 -> 6)**:
+  1. **Chuẩn Android 16 Live Updates (Honor MagicOS 10 Magic Capsule, Xiaomi HyperOS 3.1+, ColorOS 16, Samsung One UI 8+, Pixel)**:
+     - Khai báo `<uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />` trong `AndroidManifest.xml`.
+     - **Duy trì song song 2 kênh thông báo** (tạo trước khi gọi `startForeground`, tôn trọng trạng thái người dùng đã tắt thông báo):
+       - `alad_dubbing_channel` (`IMPORTANCE_LOW`): dùng trên Android 10–15 hoặc khi tắt `live_capsule_enabled`.
+       - `alad_live_capsule` (`IMPORTANCE_DEFAULT`, bắt buộc `setSound(null, null)`, `enableVibration(false)`, `enableLights(false)`, `setShowBadge(false)`, và trên builder gắn `setSilent(true)`, `setOnlyAlertOnce(true)`): dùng khi bật viên thuốc (Android 16 chỉ cấm `IMPORTANCE_MIN`, nhưng mức `DEFAULT` im lặng giúp giữ icon status bar và tương thích nhánh HyperOS).
+     - **Biên dịch an toàn trên `compileSdk = 34` (`minSdk = 29`, `targetSdk = 34`)**: Xây dựng thông báo bằng trực tiếp `android.app.Notification.Builder(ctx, channelId)` (không dùng `NotificationCompat.Builder` cho reflection API 36+), kiểm tra `Build.VERSION.SDK_INT >= 36` (không dùng `Build.VERSION_CODES.BAKLAVA`), bọc mọi lệnh reflection (`canPostPromotedNotifications`, `setShortCriticalText`, `hasPromotableCharacteristics`) trong `runCatching` (lưu ý cả Android 16.0 và 16.1 QPR1 đều báo `SDK_INT == 36`; ghi nhận lộ trình nâng `compileSdk` về sau).
+     - **Tuân thủ 6 điều kiện thăng hạng bắt buộc của Android 16**: `setOngoing(true)`, `contentTitle` không rỗng, cấm `setColorized(true)`, cấm `customContentView` (`RemoteViews`), cấm `setGroupSummary(true)`, dùng style hợp lệ (Standard / `BigTextStyle`). Gắn `extras.putBoolean("android.requestPromotedOngoing", true)`, `shortCriticalText <= 6` ký tự (`LIVE` / `MUTE` / `...`), `setWhen(sessionStartTimeMs).setShowWhen(true).setUsesChronometer(true)`, `VISIBILITY_PRIVATE` + `setPublicVersion`, và icon vector đơn sắc riêng (`ic_stat_live_capsule` + biến thể mute) để rõ trạng thái ngay cả khi chip ẩn chữ.
+  2. **Hỗ trợ Xiaomi HyperOS đời trước (`HyperOsFocusAdapter` — best-effort, clean-room)**:
+     - Kiểm tra `notification_focus_protocol >= 1` và `canShowFocus` qua `content://miui.statusbar.notification.public` trên `Dispatchers.IO`, bọc `catch (Throwable)`, cache kết quả `CHECK_TTL_MS = 60_000L` (cache `false` khi lỗi, có `invalidateFocusCache()` khi `SettingsScreen` `ON_RESUME`). Ghi rõ tính năng này phụ thuộc allowlist của Xiaomi trên ROM thương mại.
+     - Chỉ khi `canShowFocus = true` mới gắn **đủ 3 gói extra**:
+       - `miui.focus.param`: JSON `{"param_v2": { ... }}` (`<= 3072` bytes UTF-8) gồm `protocol` (`1..3`), `business = "alad_live"`, `updatable = true`, `enableFloat = false`, `param_island` (nhãn `<= 6` ký tự cắt an toàn theo từ), `baseInfo`, `actions`. Chỉ đưa thông tin công khai tối giản (tên app + `LIVE`/`MUTE`), **tuyệt đối không** đưa nội dung phụ đề.
+       - `miui.focus.pics`: `Bundle` chứa `Icon` theo khóa `"miui.focus.pic_icon"`.
+       - `miui.focus.actions`: `Bundle` chứa tối đa 2 `Notification.Action` theo khóa `"miui.focus.action_0"`, `"miui.focus.action_1"`. Khi `locked = true` phải bỏ `miui.focus.actions` và `param_v2.actions`.
+     - Đăng ký động `BroadcastReceiver` cho `ACTION_USER_PRESENT` và `ACTION_SCREEN_OFF` trong `AudioDubbingForegroundService` (gỡ trong `onDestroy`) để làm mới ngay viên thuốc HyperOS khi khóa/mở màn hình.
+  3. **Vòng đời Service, Nút thao tác nhanh & Điều tiết cập nhật (Zero-Interruption)**:
+     - **Khởi động không ANR**: `onStartCommand(ACTION_START)` luôn gọi `startForeground(101, fastFallback)` ngay trên Main (không chờ DataStore hay ContentProvider), lưu `sessionStartTimeMs`, sau đó mới đọc `live_capsule_enabled`/`canShowFocus` trên nền và gọi `notify(101, upgraded)`.
+     - **Nút thao tác an toàn**: Tách rõ `REQUEST_CODE_CONTENT = 0`, `REQUEST_CODE_STOP = 1`, `REQUEST_CODE_TOGGLE_MUTE = 2`; mọi `PendingIntent` dùng `FLAG_IMMUTABLE or FLAG_UPDATE_CURRENT` và explicit `Intent`. Riêng `ACTION_TOGGLE_MUTE` dùng `PendingIntent.getService(...)` (không dùng `getForegroundService`), xử lý nhánh `when` riêng trả `START_NOT_STICKY` (nếu phiên không chạy thì `stopSelf(startId)`), đảo trực tiếp `DubbingSessionRepository.isDubbingMuted` (cùng 1 nguồn với UI trong app, không ghi đĩa nếu nút trong app không ghi) và giữ nguyên `sessionStartTimeMs` để không reset đồng hồ `00:00`.
+     - **Throttle + Phản hồi tức thì**: `LiveCapsuleManager.update(..., immediate: Boolean = false)` — dùng `immediate = true` cho `ACTION_TOGGLE_MUTE`, `ACTION_USER_PRESENT`, và bật/tắt `live_capsule_enabled`; với burst trạng thái tự động dùng **leading + trailing coalesce `MIN_GAP_MS = 600L`** kèm so sánh `RenderKey`. Hủy sạch mọi job chờ trong `ACTION_STOP` và `onDestroy()` để không hồi sinh thông báo sau khi dừng.
+     - **Đổi công tắc nóng giữa phiên**: Quan sát `liveCapsuleEnabledFlow.distinctUntilChanged()` trong `startSettingsObservers()` — tắt thì hủy job chờ và `notify(101, ...)` bỏ các extra thăng hạng; bật thì dựng lại bản thăng hạng giữ nguyên `sessionStartTimeMs`, không khởi động lại FGS hay ngắt WebSocket.
+  4. **Cài đặt & Mở nhanh quyền hệ thống**:
+     - Thêm công tắc bật/tắt **Viên thuốc trực tiếp (Magic Capsule)** trong `SettingsScreen` + nút mở trang cấp quyền truyền `Settings.EXTRA_APP_PACKAGE = context.packageName` tới `"android.settings.APP_NOTIFICATION_PROMOTION_SETTINGS"` (kiểm tra `resolveActivity` trước khi hiện nút, bọc `try/catch (ActivityNotFoundException)` rơi về `ACTION_CHANNEL_NOTIFICATION_SETTINGS` / `ACTION_APP_NOTIFICATION_SETTINGS`).
+- **Out-of-scope (cố tình KHÔNG port từ `dsh-go`)**:
+  - Vẽ viên thuốc giả bằng cửa sổ nổi (`SYSTEM_ALERT_WINDOW`) đè lên vùng khoét camera.
+  - Luồng điều khiển điện thoại (`PhoneControl`), nút Duyệt/Từ chối lệnh agent (`receiveApproval`), bộ đếm đa phiên/đa host (`badgeCount`), và gói hình pet `.zip` (`packId`).
+
+## 3. Lớp kỹ thuật `ALAD-Mobile` bị ảnh hưởng
+- **Manifest**: `app/src/main/AndroidManifest.xml` (thêm 1 quyền `android.permission.POST_PROMOTED_NOTIFICATIONS`).
+- **Config & Constants**: `core/config/AppConstants.kt` (tập trung hằng số `CHANNEL_ID_LIVE_CAPSULE`, `MIN_GAP_MS`, `PARAM_MAX_BYTES`, `ISLAND_CHARS`, `CHECK_TTL_MS`, các chuỗi literal action/extra).
+- **Live Capsule, Service & Session**: Tạo mới `core/service/LiveCapsuleManager.kt`, `core/service/HyperOsFocusAdapter.kt`, cập nhật `core/service/AudioDubbingForegroundService.kt` (`ACTION_TOGGLE_MUTE`, `sessionStartTimeMs`, 2 kênh thông báo, `BroadcastReceiver` khóa/mở máy, `startSettingsObservers`), kiểm tra `core/service/StartCoordinator.kt` và nối `data/repository/DubbingSessionRepository.kt` (`isDubbingMuted`).
+- **DataStore & Settings UI**: `data/repository/UserPreferencesRepository.kt` (thêm khóa `LIVE_CAPSULE_ENABLED`, trường `liveCapsuleEnabled: Boolean = true` trong `UserPreferencesSnapshot` và `toSnapshot()`), `presentation/settings/SettingsViewModel.kt`, `presentation/settings/SettingsScreen.kt` (gọi `invalidateFocusCache()` ở `ON_RESUME`).
+- **Resources**: `res/drawable/ic_stat_live_capsule.xml` (+ biến thể mute), `res/values/strings.xml`, `res/values-vi/strings.xml`. **ESCALATE (không tự sửa)**: `app/src/main/res/values-fa/strings.xml`.
+- **Unit Tests**: Thêm test cho `LiveCapsuleManager` (leading/trailing throttle `600ms`, `immediate = true`, `RenderKey`, `shortCriticalText <= 6`, fallback API < 36), `HyperOsFocusAdapter` (`<= 3072` bytes UTF-8, cắt chữ `<= 6`, đủ 3 extra `param`/`pics`/`actions`, lockscreen redact, cache `60s`), và `UserPreferencesRepository` (fallback thiếu khóa -> `true`).
+- **Không bị ảnh hưởng (Blast Radius = 0)**: `AudioCaptureManager`, Dual Audio Mixer, `MediaProjection`, `ALADWebSocketManager`, `GeminiProtocol`, `OverlayWidgetService`, độ trễ âm thanh và chi phí token API.
+
+## 4. Bảng dữ liệu mới (`alad_settings` DataStore)
+
+| Khóa DataStore | Kiểu | Giá trị mặc định | Miền hợp lệ | Fallback an toàn cho APK cũ / giá trị lạ |
+| :--- | :--- | :--- | :--- | :--- |
+| `live_capsule_enabled` *(mới)* | `Boolean` | `true` | `true`, `false` | Thiếu khóa -> `true` (tự động rơi về thông báo nền thường nếu máy không hỗ trợ viên thuốc) |
+
+## 5. Tiêu chí nghiệm thu & Đối chiếu hành vi (Behavior Parity)
+1. **Lên viên thuốc trên Android 16 / MagicOS 10 / HyperOS 3.1+ & Đảo Tắt tiếng tức thì**: Bật phiên lồng tiếng khi `live_capsule_enabled = true` và máy đã cấp quyền → `startForeground(101, ...)` chạy ngay trên Main, sau đó nâng cấp lên kênh `alad_live_capsule` (`IMPORTANCE_DEFAULT`, im lặng, `hasPromotableCharacteristics() == true` trên API 36+), gắn `"android.requestPromotedOngoing" = true`, đồng hồ đếm giờ & `shortCriticalText <= 6` (`LIVE`), 2 nút `Tắt tiếng` (`requestCode = 2`) / `Dừng` (`requestCode = 1`). Bấm **Tắt tiếng** (`immediate = true`) → đảo `DubbingSessionRepository.isDubbingMuted`, đổi nhãn sang `MUTE` và đổi icon ngay, không reset đồng hồ `00:00` và không ngắt WebSocket. *(Khác `dsh-go`: dùng ngay thông báo của `AudioDubbingForegroundService` thay vì tạo `LiveActivity` tách rời.)*
+2. **Hỗ trợ Xiaomi HyperOS đời trước (`HyperOsFocusAdapter`)**: Khi thiết bị HyperOS trả về `canShowFocus = true` trên nền IO → gắn đủ 3 extra (`miui.focus.param` `<= 3072` bytes UTF-8 với `business = "alad_live"`, `miui.focus.pics`, `miui.focus.actions`) và cập nhật tại chỗ không nhấp nháy; khi khóa/mở máy (`ACTION_SCREEN_OFF` / `ACTION_USER_PRESENT`) → làm mới tức thì (ẩn `actions` khi khóa); trên máy không hỗ trợ hoặc lỗi provider → không gắn extra thừa, cache `false` `60s`.
+3. **Điều tiết cập nhật, Hot-toggle & Chống hồi sinh thông báo**: Burst cập nhật tự động `< 600ms` → gom bằng leading + trailing coalesce `600ms` không rớt trạng thái cuối; bật/tắt `live_capsule_enabled` giữa phiên → đổi thông báo nóng giữ nguyên `sessionStartTimeMs`, không restart FGS; bấm **Dừng** → hủy sạch job chờ và gỡ `BroadcastReceiver`, không hồi sinh thông báo sau `onDestroy`.
+4. **Rơi về an toàn trên Android cũ (API 29–35) & Nâng cấp APK cũ**: Chạy trên Android 10–15, hoặc `live_capsule_enabled = false`, hoặc DataStore cũ chưa có khóa → rơi về kênh `alad_dubbing_channel` chuẩn, 0 crash `NoSuchMethodError`/`ActivityNotFoundException`/`SecurityException`, không ảnh hưởng lồng tiếng.
